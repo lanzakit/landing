@@ -6,7 +6,7 @@ genera y valida tests pytest con Claude.
 ## Contexto del producto
 
 - **Producto principal**: `lanzakit-tester` (paquete Python en PyPI)
-- **Repo del producto**: github.com/lanzakit/starter-kit
+- **Repo del producto**: github.com/lanzakit/lanzakit-tester
 - **Página PyPI**: pypi.org/project/lanzakit-tester
 - **Autora**: Raquel, instructora Python y full-stack dev en Bolivia
 

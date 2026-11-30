@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 
-const GITHUB_REPO_API = "https://api.github.com/repos/lanzakit/starter-kit";
+const GITHUB_REPO_API = "https://api.github.com/repos/lanzakit/lanzakit-tester";
 
 function warnInDev(reason: string) {
   if (process.env.NODE_ENV === "development") {

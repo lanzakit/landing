@@ -1,7 +1,7 @@
 export const LINKS = {
-  github: "https://github.com/lanzakit/starter-kit",
-  docs: "https://github.com/lanzakit/starter-kit#readme",
-  changelog: "https://github.com/lanzakit/starter-kit/releases",
+  github: "https://github.com/lanzakit/lanzakit-tester",
+  docs: "https://github.com/lanzakit/lanzakit-tester#readme",
+  changelog: "https://github.com/lanzakit/lanzakit-tester/releases",
   pypi: "https://pypi.org/project/lanzakit-tester",
   // TODO: placeholder, confirmar el perfil real de X
   x: "https://x.com/lanzakit",
