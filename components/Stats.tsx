@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 
 const GITHUB_REPO_API = "https://api.github.com/repos/lanzakit/lanzakit-tester";
+const MIN_STARS_TO_SHOW = 10;
 
 function warnInDev(reason: string) {
   if (process.env.NODE_ENV === "development") {
@@ -53,11 +54,11 @@ export function Stats() {
     return () => controller.abort();
   }, []);
 
+  // Las stars se ocultan hasta tener tracción (también mientras cargan o si falla la API)
+  const showStars = typeof stars === "number" && stars >= MIN_STARS_TO_SHOW;
+
   const metrics = [
-    {
-      label: "GitHub stars",
-      value: stars === undefined ? "…" : stars === null ? "—" : formatCount(stars),
-    },
+    ...(showStars ? [{ label: "GitHub stars", value: formatCount(stars) }] : []),
     // TODO: traer descargas reales desde la API de pypistats.org
     { label: "Descargas en PyPI", value: "500+" },
     // TODO: reemplazar con métrica real cuando haya telemetría opt-in
@@ -66,7 +67,11 @@ export function Stats() {
 
   return (
     <section className="border-y border-border bg-bg-elevated/50 px-4 py-14 sm:px-6">
-      <Reveal className="mx-auto grid max-w-4xl grid-cols-3 gap-6 text-center">
+      <Reveal
+        className={`mx-auto grid max-w-4xl gap-6 text-center ${
+          metrics.length === 3 ? "grid-cols-3" : "grid-cols-2"
+        }`}
+      >
         {metrics.map((m) => (
           <div key={m.label}>
             <div className="font-mono text-3xl font-semibold tracking-tight sm:text-4xl">
